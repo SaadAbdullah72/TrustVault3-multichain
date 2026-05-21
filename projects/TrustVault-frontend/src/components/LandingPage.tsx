@@ -34,8 +34,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLaunch }) => {
                 <h1 style={{ fontSize: 'clamp(28px, 5vw, 36px)', fontWeight: 800, textAlign: 'center', marginBottom: '16px', lineHeight: 1.1 }}>
                     Don't Lose Your<br/>Crypto Forever
                 </h1>
-                <p style={{ fontSize: '15px', color: '#8E8E93', textAlign: 'center', maxWidth: '300px', marginBottom: '40px', lineHeight: 1.5 }}>
-                    Protect your assets with a dead man's switch. If something happens to you, your crypto goes to your loved ones.
+                <p style={{ fontSize: '15px', color: '#8E8E93', textAlign: 'center', maxWidth: '320px', marginBottom: '40px', lineHeight: 1.5 }}>
+                    Protect your assets with a privacy-first dead man's switch. Secure your inheritance cryptographically without exposing sensitive on-chain data.
                 </p>
 
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '40px' }}>

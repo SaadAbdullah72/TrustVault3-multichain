@@ -104,7 +104,7 @@ export default function ChainSwitcher() {
                                     border: 'none', 
                                     cursor: chain.status === 'coming-soon' ? 'not-allowed' : 'pointer',
                                     textAlign: 'left',
-                                    opacity: chain.status === 'coming-soon' ? 0.4 : 1,
+                                    opacity: chain.status === 'coming-soon' && chain.id !== 'midnight' ? 0.4 : 1,
                                     transition: '0.2s'
                                 }}
                                 className="chain-row-hover"

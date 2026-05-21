@@ -1,14 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <circle cx="50" cy="50" r="50" fill="#0D0D1A"/>
-  <circle cx="50" cy="50" r="46" fill="url(#midnight_grad)"/>
+  <!-- Deep premium dark space-blue background -->
+  <circle cx="50" cy="50" r="50" fill="#0D0D14"/>
+  
+  <!-- Outer thin elegant clock ring -->
+  <circle cx="50" cy="50" r="42" stroke="url(#ring_grad)" stroke-width="2.5" opacity="0.95"/>
+  
+  <!-- Hour and Minute hands pointing to Midnight (12 o'clock) -->
+  <!-- Minute hand: long, thin, vertical -->
+  <line x1="50" y1="50" x2="50" y2="22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Hour hand: shorter, slightly offset to represent elegant depth -->
+  <line x1="50" y1="50" x2="50" y2="34" stroke="#A78BFA" stroke-width="3.5" stroke-linecap="round"/>
+  
+  <!-- Center Pin of the clock -->
+  <circle cx="50" cy="50" r="2.5" fill="#FFFFFF"/>
+  
+  <!-- Three dots motif representing Association, Commerce, Expression -->
+  <circle cx="42" cy="74" r="3.2" fill="#A78BFA"/>
+  <circle cx="50" cy="74" r="3.2" fill="#8B5CF6"/>
+  <circle cx="58" cy="74" r="3.2" fill="#3B82F6"/>
+
   <defs>
-    <radialGradient id="midnight_grad" cx="50%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#2D1B69"/>
-      <stop offset="100%" stop-color="#0A0A1A"/>
-    </radialGradient>
+    <linearGradient id="ring_grad" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
   </defs>
-  <!-- M letter -->
-  <path d="M24 68V32L38 55L50 36L62 55L76 32V68" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <!-- ZK shield glow ring -->
-  <circle cx="50" cy="50" r="44" stroke="#7C3AED" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
 </svg>
