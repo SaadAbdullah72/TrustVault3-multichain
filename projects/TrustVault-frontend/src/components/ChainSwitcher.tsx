@@ -119,16 +119,33 @@ export default function ChainSwitcher() {
                                     justifyContent: 'center',
                                     color: '#fff',
                                     fontSize: '14px',
-                                    fontWeight: 800
+                                    fontWeight: 800,
+                                    overflow: 'hidden'
                                 }}>
-                                    {CHAIN_EMOJI[chain.id] || '●'}
+                                    {chain.id === 'midnight' ? (
+                                        <img src={chain.icon} alt="Midnight Logo" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '6px' }} />
+                                    ) : (
+                                        CHAIN_EMOJI[chain.id] || '●'
+                                    )}
                                 </div>
                                 <div style={{ flex: 1 }}>
                                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#000' }}>{chain.name}</div>
                                     <div style={{ fontSize: '11px', color: '#94a3b8' }}>{chain.nativeCurrency.symbol}</div>
                                 </div>
                                 {chain.id === currentChain.id && <CircleDot size={12} color="#38bdf8" />}
-                                {chain.status === 'coming-soon' && <span style={{ fontSize: '9px', fontWeight: 800, background: '#f1f5f9', color: '#94a3b8', padding: '2px 6px', borderRadius: '4px' }}>SOON</span>}
+                                {chain.status === 'coming-soon' && (
+                                    <span style={{ 
+                                        fontSize: '9px', 
+                                        fontWeight: 800, 
+                                        background: chain.id === 'midnight' ? 'rgba(124,58,237,0.12)' : '#f1f5f9', 
+                                        color: chain.id === 'midnight' ? '#7C3AED' : '#94a3b8', 
+                                        padding: '2px 6px', 
+                                        borderRadius: '4px',
+                                        letterSpacing: '0.5px'
+                                    }}>
+                                        {chain.id === 'midnight' ? 'VERY SOON' : 'SOON'}
+                                    </span>
+                                )}
                             </button>
                         ))}
                     </div>

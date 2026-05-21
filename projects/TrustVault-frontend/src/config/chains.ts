@@ -2,7 +2,7 @@
  * Chain configuration registry for all supported blockchains.
  */
 
-export type ChainType = 'algorand' | 'evm' | 'solana' | 'sui' | 'aptos'
+export type ChainType = 'algorand' | 'evm' | 'solana' | 'sui' | 'aptos' | 'midnight'
 export type ChainStatus = 'live' | 'coming-soon'
 
 export interface ChainConfig {
@@ -332,6 +332,20 @@ const aptos: ChainConfig = {
     nativeCurrency: { name: 'APT', symbol: 'APT', decimals: 8 },
 }
 
+const midnight: ChainConfig = {
+    id: 'midnight',
+    name: 'Midnight',
+    type: 'midnight',
+    icon: '/chains/midnight.svg',
+    color: '#A78BFA',
+    status: 'coming-soon',
+    testnet: {
+        rpcUrl: '',
+        explorerUrl: '',
+    },
+    nativeCurrency: { name: 'tDUSD', symbol: 'tDUSD', decimals: 6 },
+}
+
 // ============================================================
 // EXPORTS
 // ============================================================
@@ -340,6 +354,7 @@ export const SUPPORTED_CHAINS: ChainConfig[] = [
     // Non-EVM (featured)
     algorand,
     solana,
+    midnight,
     sui,
     aptos,
     // EVM

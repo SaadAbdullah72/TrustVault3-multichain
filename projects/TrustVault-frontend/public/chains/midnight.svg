@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="50" fill="#0D0D1A"/>
+  <circle cx="50" cy="50" r="46" fill="url(#midnight_grad)"/>
+  <defs>
+    <radialGradient id="midnight_grad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2D1B69"/>
+      <stop offset="100%" stop-color="#0A0A1A"/>
+    </radialGradient>
+  </defs>
+  <!-- M letter -->
+  <path d="M24 68V32L38 55L50 36L62 55L76 32V68" stroke="#A78BFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- ZK shield glow ring -->
+  <circle cx="50" cy="50" r="44" stroke="#7C3AED" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+</svg>
