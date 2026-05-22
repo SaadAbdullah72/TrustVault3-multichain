@@ -358,17 +358,31 @@ export class SolanaAdapter implements ChainAdapter {
                 })
                 .instruction();
 
-            let tx = await program.methods
+            const initIx = await program.methods
                 .initialize(vaultIdBN, beneficiaryPubKey, lockBN)
                 .accounts({
                     vault: newVaultPDA,
                     owner: this.wallet.publicKey,
                     systemProgram: SystemProgram.programId,
                 })
-                .postInstructions([depositIx])
-                .rpc();
+                .instruction();
 
-            await this.connection.confirmTransaction(tx)
+            const transaction = new Transaction().add(initIx, depositIx);
+            transaction.feePayer = this.wallet.publicKey;
+            
+            console.log('[SolanaAdapter] Fetching latest blockhash...');
+            const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
+            transaction.recentBlockhash = blockhash;
+
+            console.log('[SolanaAdapter] Requesting signature and sending transaction via wallet...');
+            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            
+            console.log('[SolanaAdapter] Transaction sent, signature:', signature);
+            await this.connection.confirmTransaction({
+                signature,
+                blockhash,
+                lastValidBlockHeight
+            }, 'confirmed');
             
             // Save to Supabase
             await saveVaultToRegistry(newVaultPDA.toString(), beneficiary, this.wallet.publicKey.toString(), 'solana', vaultName);
@@ -388,7 +402,27 @@ export class SolanaAdapter implements ChainAdapter {
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
         const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            return await program.methods.heartbeat().accounts({ vault: new PublicKey(vaultId), owner: this.wallet.publicKey }).rpc()
+            const ix = await program.methods
+                .heartbeat()
+                .accounts({ 
+                    vault: new PublicKey(vaultId), 
+                    owner: this.wallet.publicKey 
+                })
+                .instruction();
+
+            const transaction = new Transaction().add(ix);
+            transaction.feePayer = this.wallet.publicKey;
+            
+            const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
+            transaction.recentBlockhash = blockhash;
+
+            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            await this.connection.confirmTransaction({
+                signature,
+                blockhash,
+                lastValidBlockHeight
+            }, 'confirmed');
+            return signature;
         } catch (e: any) {
             if (e.name === 'WalletDisconnectedError' || e.message?.includes('WalletDisconnectedError')) {
                 throw new Error('Wallet disconnected. Please reconnect your Solana wallet.');
@@ -406,7 +440,27 @@ export class SolanaAdapter implements ChainAdapter {
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
         const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            return await program.methods.withdraw(new anchor.BN(amount * LAMPORTS_PER_SOL)).accounts({ vault: new PublicKey(vaultId), owner: this.wallet.publicKey }).rpc()
+            const ix = await program.methods
+                .withdraw(new anchor.BN(amount * LAMPORTS_PER_SOL))
+                .accounts({ 
+                    vault: new PublicKey(vaultId), 
+                    owner: this.wallet.publicKey 
+                })
+                .instruction();
+
+            const transaction = new Transaction().add(ix);
+            transaction.feePayer = this.wallet.publicKey;
+            
+            const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
+            transaction.recentBlockhash = blockhash;
+
+            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            await this.connection.confirmTransaction({
+                signature,
+                blockhash,
+                lastValidBlockHeight
+            }, 'confirmed');
+            return signature;
         } catch (e: any) {
             if (e.name === 'WalletDisconnectedError' || e.message?.includes('WalletDisconnectedError')) {
                 throw new Error('Wallet disconnected. Please reconnect your Solana wallet.');
@@ -424,7 +478,27 @@ export class SolanaAdapter implements ChainAdapter {
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
         const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            return await program.methods.autoRelease().accounts({ vault: new PublicKey(vaultId), beneficiary: this.wallet.publicKey }).rpc()
+            const ix = await program.methods
+                .autoRelease()
+                .accounts({ 
+                    vault: new PublicKey(vaultId), 
+                    beneficiary: this.wallet.publicKey 
+                })
+                .instruction();
+
+            const transaction = new Transaction().add(ix);
+            transaction.feePayer = this.wallet.publicKey;
+            
+            const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
+            transaction.recentBlockhash = blockhash;
+
+            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            await this.connection.confirmTransaction({
+                signature,
+                blockhash,
+                lastValidBlockHeight
+            }, 'confirmed');
+            return signature;
         } catch (e: any) {
             if (e.name === 'WalletDisconnectedError' || e.message?.includes('WalletDisconnectedError')) {
                 throw new Error('Wallet disconnected. Please reconnect your Solana wallet.');
@@ -442,7 +516,28 @@ export class SolanaAdapter implements ChainAdapter {
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
         const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            return await program.methods.deposit(new anchor.BN(amount * LAMPORTS_PER_SOL)).accounts({ vault: new PublicKey(vaultId), owner: this.wallet.publicKey, systemProgram: SystemProgram.programId }).rpc()
+            const ix = await program.methods
+                .deposit(new anchor.BN(amount * LAMPORTS_PER_SOL))
+                .accounts({ 
+                    vault: new PublicKey(vaultId), 
+                    owner: this.wallet.publicKey, 
+                    systemProgram: SystemProgram.programId 
+                })
+                .instruction();
+
+            const transaction = new Transaction().add(ix);
+            transaction.feePayer = this.wallet.publicKey;
+            
+            const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
+            transaction.recentBlockhash = blockhash;
+
+            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            await this.connection.confirmTransaction({
+                signature,
+                blockhash,
+                lastValidBlockHeight
+            }, 'confirmed');
+            return signature;
         } catch (e: any) {
             if (e.name === 'WalletDisconnectedError' || e.message?.includes('WalletDisconnectedError')) {
                 throw new Error('Wallet disconnected. Please reconnect your Solana wallet.');
