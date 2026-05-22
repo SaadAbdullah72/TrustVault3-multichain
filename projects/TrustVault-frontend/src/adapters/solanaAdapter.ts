@@ -367,6 +367,15 @@ export class SolanaAdapter implements ChainAdapter {
                 })
                 .instruction();
 
+            // Sanitize keys: ensure the vault PDA is never marked as a signer on the client side.
+            // Under Anchor v0.32+, legacy IDL initializes may default the PDA to be a signer.
+            initIx.keys = initIx.keys.map(k => 
+                k.pubkey.toBase58() === newVaultPDA.toBase58() ? { ...k, isSigner: false } : k
+            );
+            depositIx.keys = depositIx.keys.map(k => 
+                k.pubkey.toBase58() === newVaultPDA.toBase58() ? { ...k, isSigner: false } : k
+            );
+
             const transaction = new Transaction().add(initIx, depositIx);
             transaction.feePayer = this.wallet.publicKey;
             
@@ -410,6 +419,11 @@ export class SolanaAdapter implements ChainAdapter {
                 })
                 .instruction();
 
+            // Sanitize keys: ensure the vault PDA is never marked as a signer on the client side.
+            ix.keys = ix.keys.map(k => 
+                k.pubkey.toBase58() === vaultId ? { ...k, isSigner: false } : k
+            );
+
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
             
@@ -447,6 +461,11 @@ export class SolanaAdapter implements ChainAdapter {
                     owner: this.wallet.publicKey 
                 })
                 .instruction();
+
+            // Sanitize keys: ensure the vault PDA is never marked as a signer on the client side.
+            ix.keys = ix.keys.map(k => 
+                k.pubkey.toBase58() === vaultId ? { ...k, isSigner: false } : k
+            );
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
@@ -486,6 +505,11 @@ export class SolanaAdapter implements ChainAdapter {
                 })
                 .instruction();
 
+            // Sanitize keys: ensure the vault PDA is never marked as a signer on the client side.
+            ix.keys = ix.keys.map(k => 
+                k.pubkey.toBase58() === vaultId ? { ...k, isSigner: false } : k
+            );
+
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
             
@@ -524,6 +548,11 @@ export class SolanaAdapter implements ChainAdapter {
                     systemProgram: SystemProgram.programId 
                 })
                 .instruction();
+
+            // Sanitize keys: ensure the vault PDA is never marked as a signer on the client side.
+            ix.keys = ix.keys.map(k => 
+                k.pubkey.toBase58() === vaultId ? { ...k, isSigner: false } : k
+            );
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
