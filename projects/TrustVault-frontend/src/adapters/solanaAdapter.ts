@@ -288,23 +288,8 @@ export class SolanaAdapter implements ChainAdapter {
         if (!this.wallet) {
             throw new Error('Wallet not connected');
         }
-        
-        // Detect if mobile device
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-        if (isMobile && this.wallet.signTransaction) {
-            console.log('[SolanaAdapter] signAndSendTransaction (Mobile): Requesting signature from wallet...');
-            const signedTx = await this.wallet.signTransaction(transaction);
-            console.log('[SolanaAdapter] signAndSendTransaction (Mobile): Sending raw transaction...');
-            const signature = await this.connection.sendRawTransaction(signedTx.serialize(), {
-                skipPreflight: false,
-                preflightCommitment: 'confirmed'
-            });
-            return signature;
-        } else {
-            console.log('[SolanaAdapter] signAndSendTransaction (Desktop/Fallback): Sending via wallet.sendTransaction...');
-            return await this.wallet.sendTransaction(transaction, this.connection);
-        }
+        console.log('[SolanaAdapter] signAndSendTransaction: Sending transaction via wallet.sendTransaction...');
+        return await this.wallet.sendTransaction(transaction, this.connection);
     }
 
     /**
