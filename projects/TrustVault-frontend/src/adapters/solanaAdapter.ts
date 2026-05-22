@@ -283,6 +283,26 @@ export class SolanaAdapter implements ChainAdapter {
     getActiveAddress(): string | null { return this._address }
     isConnected(): boolean { return !!this._address }
 
+    private async signAndSendTransaction(transaction: Transaction): Promise<string> {
+        if (!this.wallet) {
+            throw new Error('Wallet not connected');
+        }
+        
+        console.log('[SolanaAdapter] signAndSendTransaction: Requesting signature from wallet...');
+        if (this.wallet.signTransaction) {
+            const signedTx = await this.wallet.signTransaction(transaction);
+            console.log('[SolanaAdapter] signAndSendTransaction: Sending raw transaction...');
+            const signature = await this.connection.sendRawTransaction(signedTx.serialize(), {
+                skipPreflight: false,
+                preflightCommitment: 'confirmed'
+            });
+            return signature;
+        } else {
+            console.log('[SolanaAdapter] signAndSendTransaction: signTransaction not found, falling back to sendTransaction...');
+            return await this.wallet.sendTransaction(transaction, this.connection);
+        }
+    }
+
     async createVault(
         beneficiary: string,
         lockDuration: number,
@@ -383,8 +403,8 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            console.log('[SolanaAdapter] Requesting signature and sending transaction via wallet...');
-            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            console.log('[SolanaAdapter] Requesting signature and sending transaction via helper...');
+            const signature = await this.signAndSendTransaction(transaction);
             
             console.log('[SolanaAdapter] Transaction sent, signature:', signature);
             await this.connection.confirmTransaction({
@@ -430,7 +450,7 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            const signature = await this.signAndSendTransaction(transaction);
             await this.connection.confirmTransaction({
                 signature,
                 blockhash,
@@ -473,7 +493,7 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            const signature = await this.signAndSendTransaction(transaction);
             await this.connection.confirmTransaction({
                 signature,
                 blockhash,
@@ -516,7 +536,7 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            const signature = await this.signAndSendTransaction(transaction);
             await this.connection.confirmTransaction({
                 signature,
                 blockhash,
@@ -560,7 +580,7 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            const signature = await this.wallet.sendTransaction(transaction, this.connection);
+            const signature = await this.signAndSendTransaction(transaction);
             await this.connection.confirmTransaction({
                 signature,
                 blockhash,
