@@ -6,6 +6,27 @@ interface LandingPageProps {
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onLaunch }) => {
+    const [clickCount, setClickCount] = React.useState(0);
+
+    const handleLogoClick = () => {
+        const next = clickCount + 1;
+        setClickCount(next);
+        if (next >= 5) {
+            setClickCount(0);
+            if (!(window as any).eruda) {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/eruda';
+                document.body.appendChild(script);
+                script.onload = () => {
+                    (window as any).eruda.init();
+                    (window as any).eruda.show();
+                };
+            } else {
+                (window as any).eruda.show();
+            }
+        }
+    };
+
     return (
         <div style={{ 
             height: '100%', 
@@ -19,7 +40,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLaunch }) => {
         }}>
             {/* Top Bar */}
             <div style={{ display: 'flex', justifyContent: 'center', padding: '24px 16px 16px' }}>
-                <span style={{ fontSize: '14px', fontWeight: 900, letterSpacing: '3px', color: '#fff' }}>TRUSTVAULT³</span>
+                <span 
+                    onClick={handleLogoClick}
+                    style={{ fontSize: '14px', fontWeight: 900, letterSpacing: '3px', color: '#fff', cursor: 'pointer', userSelect: 'none' }}
+                >
+                    TRUSTVAULT³
+                </span>
             </div>
 
             {/* Content */}

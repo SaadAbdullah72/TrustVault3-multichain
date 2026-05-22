@@ -78,6 +78,26 @@ export const VaultPage: React.FC = () => {
     // Explicit Navigation Step: 'landing' | 'connect' | 'actionSelect' | 'dashboard' | 'vaultList' | 'privacy'
     const [step, setStep] = useState<'landing' | 'connect' | 'actionSelect' | 'dashboard' | 'vaultList' | 'privacy'>('landing')
 
+    const [devClicks, setDevClicks] = useState(0)
+    const handleDevClick = () => {
+        const next = devClicks + 1
+        setDevClicks(next)
+        if (next >= 5) {
+            setDevClicks(0)
+            if (!(window as any).eruda) {
+                const script = document.createElement('script')
+                script.src = 'https://cdn.jsdelivr.net/npm/eruda'
+                document.body.appendChild(script)
+                script.onload = () => {
+                    (window as any).eruda.init()
+                    (window as any).eruda.show()
+                };
+            } else {
+                (window as any).eruda.show()
+            }
+        }
+    }
+
     // Expose step to window for landing page access
     React.useEffect(() => {
         (window as any).setPageStep = setStep;
@@ -505,7 +525,10 @@ export const VaultPage: React.FC = () => {
 
                 {/* Sidebar (Responsive) */}
                 <div className={`desktop-sidebar ${isMobileMenuOpen ? 'show' : ''}`}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '48px' }}>
+                    <div 
+                        onClick={handleDevClick}
+                        style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '48px', cursor: 'pointer', userSelect: 'none' }}
+                    >
                         <div style={{ width: '40px', height: '40px', background: '#fff', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <Asterisk size={24} color="#000" />
                         </div>

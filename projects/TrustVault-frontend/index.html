@@ -32,6 +32,16 @@
 
 <body>
   <div id="root"></div>
+  <script>
+    if (window.location.search.includes('debug=true') || window.location.hash.includes('debug=true')) {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/eruda';
+      document.body.appendChild(script);
+      script.onload = function () {
+        eruda.init();
+      };
+    }
+  </script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
