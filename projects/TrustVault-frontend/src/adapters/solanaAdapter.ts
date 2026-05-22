@@ -5,6 +5,7 @@ import {
     PublicKey, 
     SystemProgram, 
     Transaction, 
+    TransactionInstruction,
     LAMPORTS_PER_SOL
 } from '@solana/web3.js'
 import * as anchor from '@coral-xyz/anchor'
@@ -306,6 +307,14 @@ export class SolanaAdapter implements ChainAdapter {
         }
     }
 
+    /**
+     * Build raw instruction data from discriminator and serialized args.
+     * Completely bypasses Anchor's account resolver to prevent legacy PDA injection.
+     */
+    private buildInstructionData(discriminator: number[], ...args: Buffer[]): Buffer {
+        return Buffer.concat([Buffer.from(discriminator), ...args]);
+    }
+
     async createVault(
         beneficiary: string,
         lockDuration: number,
@@ -329,76 +338,63 @@ export class SolanaAdapter implements ChainAdapter {
             throw new Error('Please connect your Solana wallet first.');
         }
 
-        console.log('[SolanaAdapter] Initializing Anchor provider...');
-        const provider = new anchor.AnchorProvider(this.connection, this.wallet, {});
-        
         const factoryAddr = this.chain.testnet.factoryAddress;
         if (!factoryAddr) throw new Error('Solana factory address (Program ID) is missing in chains.ts');
         
         const programId = new PublicKey(factoryAddr);
-        console.log('[SolanaAdapter] Creating Program instance with ID:', programId.toString());
-        const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider);
-        
-        console.log('[SolanaAdapter] Deriving vault PDA...');
-        const [vaultPDA] = PublicKey.findProgramAddressSync(
-            [Buffer.from('vault'), this.wallet.publicKey.toBuffer()],
-            program.programId
-        )
-
-        onStatus?.('Sending Solana transaction...')
-        console.log('[SolanaAdapter] Executing initialize method...')
-        
         const beneficiaryPubKey = new PublicKey(beneficiary.trim());
         const lockBN = new anchor.BN(Math.floor(lockDuration));
-        console.log('[SolanaAdapter] Arguments prepared:', { 
-            beneficiary: beneficiaryPubKey.toString(), 
-            lockDuration: lockBN.toString() 
-        });
+        const depositBN = new anchor.BN(Math.round(depositAmount * LAMPORTS_PER_SOL));
+        const vaultId = Date.now();
+        const vaultIdBN = new anchor.BN(vaultId);
+
+        onStatus?.('Sending Solana transaction...')
 
         try {
-            const depositBN = new anchor.BN(depositAmount * LAMPORTS_PER_SOL);
-            const vaultId = Date.now();
-            const vaultIdBN = new anchor.BN(vaultId);
-            
             // Multi-Vault Seeds: [b"vault", owner_pubkey, vault_id]
             const [newVaultPDA] = PublicKey.findProgramAddressSync(
                 [
-                    anchor.utils.bytes.utf8.encode("vault"),
+                    Buffer.from("vault"),
                     this.wallet.publicKey.toBuffer(),
                     vaultIdBN.toArrayLike(Buffer, 'le', 8)
                 ],
-                program.programId
+                programId
             );
 
-            console.log('[SolanaAdapter] Creating Multi-Vault PDA:', newVaultPDA.toString(), 'ID:', vaultId);
-            
-            const depositIx = await program.methods
-                .deposit(depositBN)
-                .accounts({
-                    vault: newVaultPDA,
-                    owner: this.wallet.publicKey,
-                    systemProgram: SystemProgram.programId,
-                })
-                .instruction();
+            console.log('[SolanaAdapter] Multi-Vault PDA:', newVaultPDA.toString(), 'ID:', vaultId);
 
-            const initIx = await program.methods
-                .initialize(vaultIdBN, beneficiaryPubKey, lockBN)
-                .accounts({
-                    vault: newVaultPDA,
-                    owner: this.wallet.publicKey,
-                    systemProgram: SystemProgram.programId,
-                })
-                .instruction();
+            // Build initialize instruction MANUALLY (zero Anchor account resolver)
+            const initIx = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: newVaultPDA, isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: true, isWritable: true },
+                    { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+                ],
+                data: this.buildInstructionData(
+                    [175, 175, 109, 31, 13, 152, 155, 237],  // initialize discriminator
+                    vaultIdBN.toArrayLike(Buffer, 'le', 8),
+                    beneficiaryPubKey.toBuffer(),
+                    lockBN.toArrayLike(Buffer, 'le', 8)
+                ),
+            });
 
-            // Sanitize keys: ensure only the user's connected wallet is marked as a signer.
-            // Force isSigner: false on any key that is not the owner's public key (e.g. dynamic and legacy PDAs).
-            const ownerStr = this.wallet.publicKey.toBase58();
-            initIx.keys = initIx.keys.map(k => 
-                k.pubkey.toBase58() !== ownerStr ? { ...k, isSigner: false } : k
-            );
-            depositIx.keys = depositIx.keys.map(k => 
-                k.pubkey.toBase58() !== ownerStr ? { ...k, isSigner: false } : k
-            );
+            // Build deposit instruction MANUALLY
+            const depositIx = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: newVaultPDA, isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: true, isWritable: true },
+                    { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+                ],
+                data: this.buildInstructionData(
+                    [242, 35, 198, 137, 82, 225, 242, 182],  // deposit discriminator
+                    depositBN.toArrayLike(Buffer, 'le', 8)
+                ),
+            });
+
+            console.log('[SolanaAdapter] Raw instructions built. Keys:', 
+                initIx.keys.map(k => ({ key: k.pubkey.toBase58().slice(0,8)+'...', signer: k.isSigner, writable: k.isWritable })));
 
             const transaction = new Transaction().add(initIx, depositIx);
             transaction.feePayer = this.wallet.publicKey;
@@ -407,7 +403,7 @@ export class SolanaAdapter implements ChainAdapter {
             const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash('confirmed');
             transaction.recentBlockhash = blockhash;
 
-            console.log('[SolanaAdapter] Requesting signature and sending transaction via helper...');
+            console.log('[SolanaAdapter] Sending transaction...');
             const signature = await this.signAndSendTransaction(transaction);
             
             console.log('[SolanaAdapter] Transaction sent, signature:', signature);
@@ -431,23 +427,19 @@ export class SolanaAdapter implements ChainAdapter {
         if (!vaultId || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(vaultId)) {
             throw new Error(`Invalid Solana Vault ID: ${vaultId}`);
         }
-        const provider = new anchor.AnchorProvider(this.connection, this.wallet, {})
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
-        const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            const ix = await program.methods
-                .heartbeat()
-                .accounts({ 
-                    vault: new PublicKey(vaultId), 
-                    owner: this.wallet.publicKey 
-                })
-                .instruction();
-
-            // Sanitize keys: ensure only the connected wallet can be marked as a signer.
-            const ownerStr = this.wallet.publicKey.toBase58();
-            ix.keys = ix.keys.map(k => 
-                k.pubkey.toBase58() !== ownerStr ? { ...k, isSigner: false } : k
-            );
+            // Build heartbeat instruction MANUALLY (zero Anchor account resolver)
+            const ix = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: new PublicKey(vaultId), isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: true, isWritable: false },
+                ],
+                data: this.buildInstructionData(
+                    [202, 104, 56, 6, 240, 170, 63, 134]  // heartbeat discriminator
+                ),
+            });
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
@@ -475,23 +467,21 @@ export class SolanaAdapter implements ChainAdapter {
         if (!vaultId || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(vaultId)) {
             throw new Error(`Invalid Solana Vault ID: ${vaultId}`);
         }
-        const provider = new anchor.AnchorProvider(this.connection, this.wallet, {})
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
-        const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            const ix = await program.methods
-                .withdraw(new anchor.BN(amount * LAMPORTS_PER_SOL))
-                .accounts({ 
-                    vault: new PublicKey(vaultId), 
-                    owner: this.wallet.publicKey 
-                })
-                .instruction();
-
-            // Sanitize keys: ensure only the connected wallet can be marked as a signer.
-            const ownerStr = this.wallet.publicKey.toBase58();
-            ix.keys = ix.keys.map(k => 
-                k.pubkey.toBase58() !== ownerStr ? { ...k, isSigner: false } : k
-            );
+            const amountBN = new anchor.BN(Math.round(amount * LAMPORTS_PER_SOL));
+            // Build withdraw instruction MANUALLY (zero Anchor account resolver)
+            const ix = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: new PublicKey(vaultId), isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: true, isWritable: true },
+                ],
+                data: this.buildInstructionData(
+                    [183, 18, 70, 156, 148, 109, 161, 34],  // withdraw discriminator
+                    amountBN.toArrayLike(Buffer, 'le', 8)
+                ),
+            });
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
@@ -519,23 +509,19 @@ export class SolanaAdapter implements ChainAdapter {
         if (!vaultId || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(vaultId)) {
             throw new Error(`Invalid Solana Vault ID: ${vaultId}`);
         }
-        const provider = new anchor.AnchorProvider(this.connection, this.wallet, {})
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
-        const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            const ix = await program.methods
-                .autoRelease()
-                .accounts({ 
-                    vault: new PublicKey(vaultId), 
-                    beneficiary: this.wallet.publicKey 
-                })
-                .instruction();
-
-            // Sanitize keys: ensure only the connected wallet can be marked as a signer.
-            const signerStr = this.wallet.publicKey.toBase58();
-            ix.keys = ix.keys.map(k => 
-                k.pubkey.toBase58() !== signerStr ? { ...k, isSigner: false } : k
-            );
+            // Build autoRelease instruction MANUALLY (zero Anchor account resolver)
+            const ix = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: new PublicKey(vaultId), isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: false, isWritable: true },
+                ],
+                data: this.buildInstructionData(
+                    [212, 34, 30, 246, 192, 13, 97, 31]  // autoRelease discriminator
+                ),
+            });
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
@@ -563,24 +549,22 @@ export class SolanaAdapter implements ChainAdapter {
         if (!vaultId || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(vaultId)) {
             throw new Error(`Invalid Solana Vault ID: ${vaultId}`);
         }
-        const provider = new anchor.AnchorProvider(this.connection, this.wallet, {})
         const programId = new PublicKey(this.chain.testnet.factoryAddress!)
-        const program = new anchor.Program({ ...idl, address: programId.toBase58() } as any, provider)
         try {
-            const ix = await program.methods
-                .deposit(new anchor.BN(amount * LAMPORTS_PER_SOL))
-                .accounts({ 
-                    vault: new PublicKey(vaultId), 
-                    owner: this.wallet.publicKey, 
-                    systemProgram: SystemProgram.programId 
-                })
-                .instruction();
-
-            // Sanitize keys: ensure only the connected wallet can be marked as a signer.
-            const ownerStr = this.wallet.publicKey.toBase58();
-            ix.keys = ix.keys.map(k => 
-                k.pubkey.toBase58() !== ownerStr ? { ...k, isSigner: false } : k
-            );
+            const amountBN = new anchor.BN(Math.round(amount * LAMPORTS_PER_SOL));
+            // Build deposit instruction MANUALLY (zero Anchor account resolver)
+            const ix = new TransactionInstruction({
+                programId,
+                keys: [
+                    { pubkey: new PublicKey(vaultId), isSigner: false, isWritable: true },
+                    { pubkey: this.wallet.publicKey, isSigner: true, isWritable: true },
+                    { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+                ],
+                data: this.buildInstructionData(
+                    [242, 35, 198, 137, 82, 225, 242, 182],  // deposit discriminator
+                    amountBN.toArrayLike(Buffer, 'le', 8)
+                ),
+            });
 
             const transaction = new Transaction().add(ix);
             transaction.feePayer = this.wallet.publicKey;
