@@ -71,6 +71,7 @@ export default function VaultDashboard({
             case 'evm': return `${currentChain.nativeCurrency.symbol} Address`
             case 'solana': return 'Solana Address'
             case 'algorand': return 'Algorand Address'
+            case 'midnight': return 'Midnight Address'
             default: return 'Wallet Address'
         }
     }

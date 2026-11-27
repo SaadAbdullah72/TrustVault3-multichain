@@ -17,6 +17,11 @@ export interface ChainConfig {
         rpcUrl: string
         explorerUrl: string
         factoryAddress?: string
+        /** Midnight-specific endpoints */
+        networkId?: string
+        indexerUrl?: string
+        indexerWsUrl?: string
+        proofServerUrl?: string
     }
     nativeCurrency: {
         name: string
@@ -338,12 +343,16 @@ const midnight: ChainConfig = {
     type: 'midnight',
     icon: '/chains/midnight.svg',
     color: '#A78BFA',
-    status: 'coming-soon',
+    status: 'live',
     testnet: {
-        rpcUrl: '',
-        explorerUrl: '',
+        networkId: 'preview',
+        rpcUrl: 'https://rpc.preview.midnight.network',
+        explorerUrl: '/api/midnight/explorer',
+        indexerUrl: 'https://indexer.preview.midnight.network/api/v4/graphql',
+        indexerWsUrl: 'wss://indexer.preview.midnight.network/api/v4/graphql/ws',
+        proofServerUrl: 'http://127.0.0.1:6300',
     },
-    nativeCurrency: { name: 'tDUSD', symbol: 'tDUSD', decimals: 6 },
+    nativeCurrency: { name: 'tNIGHT', symbol: 'tNIGHT', decimals: 6 },
 }
 
 // ============================================================

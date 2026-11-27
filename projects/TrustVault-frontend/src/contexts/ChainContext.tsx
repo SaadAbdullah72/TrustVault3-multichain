@@ -12,6 +12,7 @@ import { AlgorandAdapter } from '../adapters/algorandAdapter'
 import { EVMAdapter } from '../adapters/evmAdapter'
 import { SolanaAdapter } from '../adapters/solanaAdapter'
 import { ComingSoonAdapter } from '../adapters/comingSoonAdapter'
+import { MidnightAdapter } from '../adapters/midnightAdapter'
 
 interface ChainContextType {
     currentChain: ChainConfig
@@ -43,6 +44,9 @@ function getOrCreateAdapter(chain: ChainConfig): ChainAdapter {
             break
         case 'solana':
             adapter = new SolanaAdapter(chain)
+            break
+        case 'midnight':
+            adapter = new MidnightAdapter(chain)
             break
         case 'sui':
             adapter = new ComingSoonAdapter('sui', 'Sui')
@@ -98,6 +102,7 @@ export function ChainProvider({ children }: { children: React.ReactNode }) {
 
     // Track EVM wallet address
     const [evmAddress, setEvmAddress] = useState<string | null>(null)
+    const [midnightAddress, setMidnightAddress] = useState<string | null>(null)
 
     // Initial load for EVM address
     useEffect(() => {
@@ -138,9 +143,10 @@ export function ChainProvider({ children }: { children: React.ReactNode }) {
     const walletAddress = useMemo(() => {
         if (currentChain.type === 'algorand') return activeAddress ?? null
         if (currentChain.type === 'evm') return evmAddress
+        if (currentChain.type === 'midnight') return midnightAddress
         if (currentChain.type === 'solana') return solanaWallet.publicKey?.toString() ?? null
         return null
-    }, [currentChain.type, activeAddress, evmAddress, solanaWallet.publicKey])
+    }, [currentChain.type, activeAddress, evmAddress, midnightAddress, solanaWallet.publicKey])
 
     const isConnected = !!walletAddress
 
@@ -154,6 +160,9 @@ export function ChainProvider({ children }: { children: React.ReactNode }) {
         if (newChain?.type !== 'evm') {
             setEvmAddress(null)
         }
+        if (newChain?.type !== 'midnight') {
+            setMidnightAddress(null)
+        }
     }, [])
 
     const connectWallet = useCallback(async () => {
@@ -164,6 +173,9 @@ export function ChainProvider({ children }: { children: React.ReactNode }) {
         } else if (currentChain.type === 'evm') {
             const address = await adapter.connect()
             setEvmAddress(address)
+        } else if (currentChain.type === 'midnight') {
+            const address = await adapter.connect()
+            setMidnightAddress(address)
         } else if (currentChain.type === 'solana') {
             setSolanaModalVisible(true)
         } else {
@@ -178,6 +190,7 @@ export function ChainProvider({ children }: { children: React.ReactNode }) {
             await solanaWallet.disconnect()
         }
         if (currentChain.type === 'evm') setEvmAddress(null)
+        if (currentChain.type === 'midnight') setMidnightAddress(null)
     }, [adapter, currentChain.type, solanaWallet])
 
     const value = useMemo<ChainContextType>(() => ({

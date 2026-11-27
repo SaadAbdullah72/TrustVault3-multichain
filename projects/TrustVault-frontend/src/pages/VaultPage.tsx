@@ -34,6 +34,7 @@ import LandingPage from '../components/LandingPage'
 import VaultList, { VaultMetadata } from '../components/VaultList'
 import PrivacyPolicy from '../components/PrivacyPolicy'
 import { getVaultsByOwner, getVaultsByBeneficiary, deleteVaultFromRegistry, RegistryVault } from '../utils/supabase'
+import { MidnightTxPanel } from '../components/MidnightTxPanel'
 import { Toast } from '../components/Toast'
 
 export const VaultPage: React.FC = () => {
@@ -332,6 +333,7 @@ export const VaultPage: React.FC = () => {
 
     const formatAddr = (addr: string) => {
         if (!addr || typeof addr !== 'string') return '?...?'
+        if (currentChain.type === 'midnight') return addr
         return `${addr.slice(0, 6)}...${addr.slice(-4)}`
     }
 
@@ -565,6 +567,7 @@ export const VaultPage: React.FC = () => {
 
                 {/* Main Content Area - Fixed Desktop Blank Issue */}
                 <div className="desktop-content" style={{ flex: 1, minWidth: 0, position: 'relative', background: '#080e17', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+                    {currentChain.type === 'midnight' && selectedVaultId && <MidnightTxPanel vaultId={selectedVaultId} />}
                     {/* Lightning Fast Developer Mode: Skip discovery spinner if user wants API docs */}
                     {currentTab === 'api' ? (
                         <VaultDashboard
@@ -648,7 +651,7 @@ export const VaultPage: React.FC = () => {
                             <div style={{ maxWidth: '480px', margin: '0 auto', width: '100%', background: '#111e2f', padding: '32px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.1)', marginBottom: '40px' }}>
                                 <div style={{ marginBottom: '20px' }}>
                                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#94a3b8', marginBottom: '12px', textTransform: 'uppercase' }}>Beneficiary Address</label>
-                                    <input value={beneficiaryInput} onChange={(e) => setBeneficiaryInput(e.target.value)} placeholder={currentChain.type === 'evm' ? '0x... ETH Address' : currentChain.type === 'solana' ? 'Solana Address' : 'Algorand Address'} style={{ width: '100%', background: '#080e17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '18px', fontSize: '16px', outline: 'none', color: '#fff' }} />
+                                    <input value={beneficiaryInput} onChange={(e) => setBeneficiaryInput(e.target.value)} placeholder={currentChain.type === 'evm' ? '0x... ETH Address' : currentChain.type === 'solana' ? 'Solana Address' : currentChain.type === 'midnight' ? 'Unshielded address (mn_addr_preview1...)' : 'Algorand Address'} style={{ width: '100%', background: '#080e17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '18px', fontSize: '16px', outline: 'none', color: '#fff' }} />
                                 </div>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '32px' }}>
                                     <div style={{ background: '#080e17', padding: '16px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>

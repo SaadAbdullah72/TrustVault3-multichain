@@ -12,7 +12,7 @@ interface ConnectScreenProps {
 export const ConnectScreen: React.FC<ConnectScreenProps> = ({ onConnect, onContinue, onDisconnect, connecting }) => {
     const { currentChain, isConnected, walletAddress } = useChain()
 
-    const formatAddr = (addr: string) => `${addr.slice(0, 6)}...${addr.slice(-4)}`
+    const formatAddr = (addr: string) => addr.length > 70 ? addr : `${addr.slice(0, 6)}...${addr.slice(-4)}`
 
     return (
         <div style={{ 
