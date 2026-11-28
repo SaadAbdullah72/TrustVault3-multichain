@@ -43,8 +43,10 @@ function pushTx(contractAddress: string, rec: MidnightTxRecord) {
     window.dispatchEvent(new CustomEvent(MIDNIGHT_TX_EVENT, { detail: { contractAddress } }))
 }
 
+const MIDNIGHT_API_BASE = (import.meta.env.VITE_MIDNIGHT_API_URL || '').replace(/\/$/, '')
+
 async function api<T = any>(route: string, body: unknown): Promise<T> {
-    const res = await fetch(route, {
+    const res = await fetch(`${MIDNIGHT_API_BASE}${route}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

@@ -72,6 +72,7 @@
   "scripts": {
     "dev": "vite",
     "compact:compile": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/compile-contract.ps1",
+    "midnight:server": "node scripts/midnight-server.mjs",
     "build": "vite build",
     "test": "jest --coverage --passWithNoTests",
     "playwright:test": "playwright test",
