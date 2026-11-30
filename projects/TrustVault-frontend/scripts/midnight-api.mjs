@@ -102,12 +102,14 @@ async function loadContract(priv = {}) {
   const { Contract, ledger, pureCircuits } = mod
   const zero = new Uint8Array(32)
   const ownerSecret = priv.ownerSecretHex ? hexToBytes(priv.ownerSecretHex) : zero
+  const oSalt = priv.ownerSaltHex ? hexToBytes(priv.ownerSaltHex) : zero
   const benAddr = priv.beneficiaryHex ? hexToBytes(priv.beneficiaryHex) : zero
   const benSalt = priv.beneficiarySaltHex ? hexToBytes(priv.beneficiarySaltHex) : zero
   const lock = priv.lockSeconds != null ? BigInt(priv.lockSeconds) : 0n
   const compiled = CompiledContract.make('trustvault', Contract).pipe(
     CompiledContract.withWitnesses({
       ownerSecret: (_ctx) => [undefined, ownerSecret],
+      ownerSalt: (_ctx) => [undefined, oSalt],
       beneficiaryAddress: (_ctx) => [undefined, benAddr],
       beneficiarySalt: (_ctx) => [undefined, benSalt],
       lockSeconds: (_ctx) => [undefined, lock],
@@ -118,10 +120,13 @@ async function loadContract(priv = {}) {
 }
 
 /** Commitments use the contract's own exported pure circuits, so they always match on-chain checks. */
-async function commitments({ ownerSecretHex, beneficiaryHex, beneficiarySaltHex }) {
+async function commitments({ ownerSecretHex, ownerSaltHex, beneficiaryHex, beneficiarySaltHex }) {
   const { pureCircuits } = await loadContract()
   return {
-    ownerCommitment: ownerSecretHex ? pureCircuits.ownerHash(hexToBytes(ownerSecretHex)) : null,
+    ownerCommitment:
+      ownerSecretHex && ownerSaltHex
+        ? pureCircuits.ownerHash(hexToBytes(ownerSecretHex), hexToBytes(ownerSaltHex))
+        : null,
     beneficiaryCommitment:
       beneficiaryHex && beneficiarySaltHex
         ? pureCircuits.beneficiaryHash(hexToBytes(beneficiaryHex), hexToBytes(beneficiarySaltHex))

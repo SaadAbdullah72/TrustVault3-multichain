@@ -24,6 +24,7 @@ const NETWORK_ID = 'preview'
 
 export interface VaultMeta {
     lockDuration: number
+    ownerSaltHex?: string
     beneficiaryHex: string
     beneficiarySaltHex: string
 }
@@ -118,12 +119,9 @@ export class MidnightAdapter implements ChainAdapter {
         return secret
     }
 
-    private async ownerCommitment(): Promise<string> {
-        if (!this._commitment) {
-            const r = await api('/api/midnight/commitment', { ownerSecretHex: this.ownerSecret() })
-            this._commitment = r.ownerCommitment
-        }
-        return this._commitment!
+    private async ownerCommitmentFor(ownerSaltHex: string): Promise<string> {
+        const r = await api('/api/midnight/commitment', { ownerSecretHex: this.ownerSecret(), ownerSaltHex })
+        return r.ownerCommitment
     }
 
     // ============ Transaction pipeline ============
@@ -206,7 +204,10 @@ export class MidnightAdapter implements ChainAdapter {
     /** Private witness values needed by a circuit, gathered from local vault meta. */
     private privateInputs(vaultId: string, circuit: string): Record<string, unknown> {
         const meta = this.getVaultMeta(vaultId)
-        const base: Record<string, unknown> = { ownerSecretHex: this.ownerSecret() }
+        const base: Record<string, unknown> = {
+            ownerSecretHex: this.ownerSecret(),
+            ownerSaltHex: meta?.ownerSaltHex,
+        }
         if (circuit === 'heartbeat') {
             if (!meta?.lockDuration) throw new Error('Lock duration for this vault is stored only on the owner\'s device.')
             base.lockSeconds = meta.lockDuration
@@ -234,6 +235,7 @@ export class MidnightAdapter implements ChainAdapter {
     ): Promise<string> {
         if (!this._address) throw new Error('Connect your 1AM wallet first.')
         const beneficiaryHex = unshieldedAddressToHex(beneficiary) // validates input
+        const ownerSaltHex = bytesToHex(crypto.getRandomValues(new Uint8Array(32)))
         const beneficiarySaltHex = bytesToHex(crypto.getRandomValues(new Uint8Array(32)))
         const lock = Math.floor(lockDuration)
         onStatus?.('Step 1/2: Generating zero-knowledge deploy proof on the local proof server…')
@@ -241,13 +243,14 @@ export class MidnightAdapter implements ChainAdapter {
             ...(await this.keys()),
             networkId: NETWORK_ID,
             ownerSecretHex: this.ownerSecret(),
+            ownerSaltHex,
             beneficiaryHex,
             beneficiarySaltHex,
             lockDuration: lock,
         })
         const contractAddress = prep.contractAddress as string
         // Persist private data BEFORE broadcasting so it can never be lost after a successful deploy.
-        this.setVaultMeta(contractAddress, { lockDuration: lock, beneficiaryHex, beneficiarySaltHex })
+        this.setVaultMeta(contractAddress, { lockDuration: lock, ownerSaltHex, beneficiaryHex, beneficiarySaltHex })
         await this.submitAndConfirm(prep.provenTxHex, contractAddress, 'deploy', null, onStatus)
         const benAddr = hexToUnshieldedAddress(beneficiaryHex, NETWORK_ID)
         this.saveVaultLocally(contractAddress)
@@ -298,7 +301,9 @@ export class MidnightAdapter implements ChainAdapter {
             const s = await this.readState(vaultId)
             if (!s) return null
             const meta = this.getVaultMeta(vaultId)
-            const mine = this._address ? (await this.ownerCommitment()) === s.ownerCommitment : false
+            const mine = this._address && meta?.ownerSaltHex
+                ? (await this.ownerCommitmentFor(meta.ownerSaltHex)) === s.ownerCommitment
+                : false
             const deadline = Number(s.deadline)
             // Owner knows the private lock; everyone else only sees the public deadline.
             const lockDuration = mine && meta ? meta.lockDuration : 0

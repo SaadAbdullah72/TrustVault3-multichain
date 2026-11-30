@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { Copy, ExternalLink } from 'lucide-react'
 import { getMidnightTxHistory, MIDNIGHT_TX_EVENT, MidnightTxRecord } from '../adapters/midnightAdapter'
 
+const API_BASE = (import.meta.env.VITE_MIDNIGHT_API_URL || '').replace(/\/$/, '')
+
 const explorerTx = (hash: string, contract: string) =>
-    `/api/midnight/explorer?network=preview&tx=${hash}&contract=${contract}`
+    `${API_BASE}/api/midnight/explorer?network=preview&tx=${hash}&contract=${contract}`
 
 const mono: React.CSSProperties = {
     fontFamily: "'JetBrains Mono', monospace",
@@ -43,7 +45,7 @@ export const MidnightTxPanel: React.FC<{ vaultId: string }> = ({ vaultId }) => {
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 6 }}>
                 <span style={{ fontSize: 11, color: '#94a3b8', minWidth: 110 }}>Contract Address</span>
-                <a href={`/api/midnight/explorer?network=preview&contract=${vaultId}`} target="_blank" rel="noreferrer" style={{ ...mono, color: '#A78BFA' }}>
+                <a href={`${API_BASE}/api/midnight/explorer?network=preview&contract=${vaultId}`} target="_blank" rel="noreferrer" style={{ ...mono, color: '#A78BFA' }}>
                     {vaultId}
                 </a>
                 <CopyBtn text={vaultId} />
@@ -56,8 +58,8 @@ export const MidnightTxPanel: React.FC<{ vaultId: string }> = ({ vaultId }) => {
                 </div>
             )}
             <div style={{ fontSize: 10, color: '#64748b', marginBottom: 6 }}>
-                Selective disclosure: the ledger holds only hash commitments and the release deadline. Beneficiary address,
-                lock duration and owner secret stay private; share the Claim Key with the beneficiary off-chain.
+                Selective disclosure: the ledger holds only per-vault hash commitments and the release deadline.
+                Beneficiary address, Claim Key and owner secret stay private; share the Claim Key with the beneficiary off-chain.
             </div>
             {txs.length === 0 && <div style={{ fontSize: 11, color: '#64748b' }}>No transactions recorded in this browser yet.</div>}
             {txs.map(t => (

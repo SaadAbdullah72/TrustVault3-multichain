@@ -25,8 +25,6 @@ class _UserAddress_0 {
 
 const _descriptor_4 = new _UserAddress_0();
 
-const _descriptor_5 = new __compactRuntime.CompactTypeVector(3, _descriptor_3);
-
 class _Either_0 {
   alignment() {
     return _descriptor_1.alignment().concat(_descriptor_3.alignment().concat(_descriptor_3.alignment()));
@@ -43,9 +41,9 @@ class _Either_0 {
   }
 }
 
-const _descriptor_6 = new _Either_0();
+const _descriptor_5 = new _Either_0();
 
-const _descriptor_7 = new __compactRuntime.CompactTypeVector(2, _descriptor_3);
+const _descriptor_6 = new __compactRuntime.CompactTypeVector(3, _descriptor_3);
 
 class _ContractAddress_0 {
   alignment() {
@@ -61,46 +59,46 @@ class _ContractAddress_0 {
   }
 }
 
-const _descriptor_8 = new _ContractAddress_0();
+const _descriptor_7 = new _ContractAddress_0();
 
 class _Either_1 {
   alignment() {
-    return _descriptor_1.alignment().concat(_descriptor_8.alignment().concat(_descriptor_4.alignment()));
+    return _descriptor_1.alignment().concat(_descriptor_7.alignment().concat(_descriptor_4.alignment()));
   }
   fromValue(value_0) {
     return {
       is_left: _descriptor_1.fromValue(value_0),
-      left: _descriptor_8.fromValue(value_0),
+      left: _descriptor_7.fromValue(value_0),
       right: _descriptor_4.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_1.toValue(value_0.is_left).concat(_descriptor_8.toValue(value_0.left).concat(_descriptor_4.toValue(value_0.right)));
+    return _descriptor_1.toValue(value_0.is_left).concat(_descriptor_7.toValue(value_0.left).concat(_descriptor_4.toValue(value_0.right)));
   }
 }
 
-const _descriptor_9 = new _Either_1();
+const _descriptor_8 = new _Either_1();
 
 class _Maybe_0 {
   alignment() {
-    return _descriptor_1.alignment().concat(_descriptor_9.alignment());
+    return _descriptor_1.alignment().concat(_descriptor_8.alignment());
   }
   fromValue(value_0) {
     return {
       is_some: _descriptor_1.fromValue(value_0),
-      value: _descriptor_9.fromValue(value_0)
+      value: _descriptor_8.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_1.toValue(value_0.is_some).concat(_descriptor_9.toValue(value_0.value));
+    return _descriptor_1.toValue(value_0.is_some).concat(_descriptor_8.toValue(value_0.value));
   }
 }
 
-const _descriptor_10 = new _Maybe_0();
+const _descriptor_9 = new _Maybe_0();
 
-const _descriptor_11 = new __compactRuntime.CompactTypeUnsignedInteger(255n, 1);
+const _descriptor_10 = new __compactRuntime.CompactTypeUnsignedInteger(255n, 1);
 
-const _descriptor_12 = new __compactRuntime.CompactTypeUnsignedInteger(4294967295n, 4);
+const _descriptor_11 = new __compactRuntime.CompactTypeUnsignedInteger(4294967295n, 4);
 
 export class Contract {
   witnesses;
@@ -114,6 +112,9 @@ export class Contract {
     }
     if (typeof(witnesses_0.ownerSecret) !== 'function') {
       throw new __compactRuntime.CompactError('first (witnesses) argument to Contract constructor does not contain a function-valued field named ownerSecret');
+    }
+    if (typeof(witnesses_0.ownerSalt) !== 'function') {
+      throw new __compactRuntime.CompactError('first (witnesses) argument to Contract constructor does not contain a function-valued field named ownerSalt');
     }
     if (typeof(witnesses_0.beneficiaryAddress) !== 'function') {
       throw new __compactRuntime.CompactError('first (witnesses) argument to Contract constructor does not contain a function-valued field named beneficiaryAddress');
@@ -141,14 +142,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('heartbeat',
                                      'argument 1 (as invoked from Typescript)',
-                                     'trustvault.compact line 48 char 1',
+                                     'trustvault.compact line 49 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(now_0) === 'bigint' && now_0 >= 0n && now_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('heartbeat',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'trustvault.compact line 48 char 1',
+                                     'trustvault.compact line 49 char 1',
                                      'Uint<0..18446744073709551616>',
                                      now_0)
         }
@@ -178,14 +179,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('deposit',
                                      'argument 1 (as invoked from Typescript)',
-                                     'trustvault.compact line 58 char 1',
+                                     'trustvault.compact line 60 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(amount_0) === 'bigint' && amount_0 >= 0n && amount_0 <= 340282366920938463463374607431768211455n)) {
           __compactRuntime.typeError('deposit',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'trustvault.compact line 58 char 1',
+                                     'trustvault.compact line 60 char 1',
                                      'Uint<0..340282366920938463463374607431768211456>',
                                      amount_0)
         }
@@ -216,21 +217,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('withdraw',
                                      'argument 1 (as invoked from Typescript)',
-                                     'trustvault.compact line 66 char 1',
+                                     'trustvault.compact line 68 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(amount_0) === 'bigint' && amount_0 >= 0n && amount_0 <= 340282366920938463463374607431768211455n)) {
           __compactRuntime.typeError('withdraw',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'trustvault.compact line 66 char 1',
+                                     'trustvault.compact line 68 char 1',
                                      'Uint<0..340282366920938463463374607431768211456>',
                                      amount_0)
         }
         if (!(typeof(to_0) === 'object' && to_0.bytes.buffer instanceof ArrayBuffer && to_0.bytes.BYTES_PER_ELEMENT === 1 && to_0.bytes.length === 32)) {
           __compactRuntime.typeError('withdraw',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'trustvault.compact line 66 char 1',
+                                     'trustvault.compact line 68 char 1',
                                      'struct UserAddress<bytes: Bytes<32>>',
                                      to_0)
         }
@@ -260,7 +261,7 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('autoRelease',
                                      'argument 1 (as invoked from Typescript)',
-                                     'trustvault.compact line 79 char 1',
+                                     'trustvault.compact line 81 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
@@ -313,21 +314,21 @@ export class Contract {
     if (!(ownerCommit_0.buffer instanceof ArrayBuffer && ownerCommit_0.BYTES_PER_ELEMENT === 1 && ownerCommit_0.length === 32)) {
       __compactRuntime.typeError('Contract state constructor',
                                  'argument 1 (argument 2 as invoked from Typescript)',
-                                 'trustvault.compact line 38 char 1',
+                                 'trustvault.compact line 39 char 1',
                                  'Bytes<32>',
                                  ownerCommit_0)
     }
     if (!(beneficiaryCommit_0.buffer instanceof ArrayBuffer && beneficiaryCommit_0.BYTES_PER_ELEMENT === 1 && beneficiaryCommit_0.length === 32)) {
       __compactRuntime.typeError('Contract state constructor',
                                  'argument 2 (argument 3 as invoked from Typescript)',
-                                 'trustvault.compact line 38 char 1',
+                                 'trustvault.compact line 39 char 1',
                                  'Bytes<32>',
                                  beneficiaryCommit_0)
     }
     if (!(typeof(firstDeadline_0) === 'bigint' && firstDeadline_0 >= 0n && firstDeadline_0 <= 18446744073709551615n)) {
       __compactRuntime.typeError('Contract state constructor',
                                  'argument 3 (argument 4 as invoked from Typescript)',
-                                 'trustvault.compact line 38 char 1',
+                                 'trustvault.compact line 39 char 1',
                                  'Uint<0..18446744073709551616>',
                                  firstDeadline_0)
     }
@@ -355,8 +356,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(0n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(0n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_3.toValue(new Uint8Array(32)),
                                                                                               alignment: _descriptor_3.alignment() }).encode() } },
@@ -365,8 +366,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(1n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(1n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_3.toValue(new Uint8Array(32)),
                                                                                               alignment: _descriptor_3.alignment() }).encode() } },
@@ -375,8 +376,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(2n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(2n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(0n),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
@@ -385,8 +386,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(3n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(3n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(false),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
@@ -395,8 +396,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(4n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(4n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(0n),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -405,8 +406,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(5n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(5n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(0n),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -415,8 +416,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(0n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(0n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_3.toValue(ownerCommit_0),
                                                                                               alignment: _descriptor_3.alignment() }).encode() } },
@@ -425,8 +426,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(1n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(1n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_3.toValue(beneficiaryCommit_0),
                                                                                               alignment: _descriptor_3.alignment() }).encode() } },
@@ -435,8 +436,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(2n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(2n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(firstDeadline_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
@@ -445,8 +446,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(3n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(3n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(false),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
@@ -456,8 +457,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(4n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(4n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(tmp_0),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -467,8 +468,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(5n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(5n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(tmp_1),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -498,8 +499,8 @@ export class Contract {
                                                                                pushPath: false,
                                                                                path: [
                                                                                       { tag: 'value',
-                                                                                        value: { value: _descriptor_11.toValue(2n),
-                                                                                                 alignment: _descriptor_11.alignment() } }] } },
+                                                                                        value: { value: _descriptor_10.toValue(2n),
+                                                                                                 alignment: _descriptor_10.alignment() } }] } },
                                                                       { push: { storage: false,
                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(time_0),
                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
@@ -525,11 +526,11 @@ export class Contract {
                                                 pushPath: true,
                                                 path: [
                                                        { tag: 'value',
-                                                         value: { value: _descriptor_11.toValue(7n),
-                                                                  alignment: _descriptor_11.alignment() } }] } },
+                                                         value: { value: _descriptor_10.toValue(7n),
+                                                                  alignment: _descriptor_10.alignment() } }] } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(tmp_0),
-                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_0),
+                                                                                              alignment: _descriptor_5.alignment() }).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
                                        'member',
@@ -556,14 +557,14 @@ export class Contract {
                                                 pushPath: true,
                                                 path: [
                                                        { tag: 'value',
-                                                         value: { value: _descriptor_11.toValue(8n),
-                                                                  alignment: _descriptor_11.alignment() } }] } },
+                                                         value: { value: _descriptor_10.toValue(8n),
+                                                                  alignment: _descriptor_10.alignment() } }] } },
                                        { push: { storage: false,
                                                  value: __compactRuntime.StateValue.newCell(__compactRuntime.alignedConcat(
-                                                                                              { value: _descriptor_6.toValue(tmp_1),
-                                                                                                alignment: _descriptor_6.alignment() },
-                                                                                              { value: _descriptor_9.toValue(recipient_0),
-                                                                                                alignment: _descriptor_9.alignment() }
+                                                                                              { value: _descriptor_5.toValue(tmp_1),
+                                                                                                alignment: _descriptor_5.alignment() },
+                                                                                              { value: _descriptor_8.toValue(recipient_0),
+                                                                                                alignment: _descriptor_8.alignment() }
                                                                                             )).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
@@ -585,7 +586,7 @@ export class Contract {
     if (recipient_0.is_left
         &&
         this._equal_0(recipient_0.left.bytes,
-                      _descriptor_8.fromValue(__compactRuntime.queryLedgerState(context,
+                      _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                 partialProofData,
                                                                                 [
                                                                                  { dup: { n: 2 } },
@@ -593,8 +594,8 @@ export class Contract {
                                                                                           pushPath: false,
                                                                                           path: [
                                                                                                  { tag: 'value',
-                                                                                                   value: { value: _descriptor_11.toValue(0n),
-                                                                                                            alignment: _descriptor_11.alignment() } }] } },
+                                                                                                   value: { value: _descriptor_10.toValue(0n),
+                                                                                                            alignment: _descriptor_10.alignment() } }] } },
                                                                                  { popeq: { cached: true,
                                                                                             result: undefined } }]).value).bytes))
     {
@@ -607,11 +608,11 @@ export class Contract {
                                                   pushPath: true,
                                                   path: [
                                                          { tag: 'value',
-                                                           value: { value: _descriptor_11.toValue(6n),
-                                                                    alignment: _descriptor_11.alignment() } }] } },
+                                                           value: { value: _descriptor_10.toValue(6n),
+                                                                    alignment: _descriptor_10.alignment() } }] } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(tmp_2),
-                                                                                                alignment: _descriptor_6.alignment() }).encode() } },
+                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_2),
+                                                                                                alignment: _descriptor_5.alignment() }).encode() } },
                                          { dup: { n: 1 } },
                                          { dup: { n: 1 } },
                                          'member',
@@ -642,11 +643,11 @@ export class Contract {
                                                 pushPath: true,
                                                 path: [
                                                        { tag: 'value',
-                                                         value: { value: _descriptor_11.toValue(6n),
-                                                                  alignment: _descriptor_11.alignment() } }] } },
+                                                         value: { value: _descriptor_10.toValue(6n),
+                                                                  alignment: _descriptor_10.alignment() } }] } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(tmp_0),
-                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_0),
+                                                                                              alignment: _descriptor_5.alignment() }).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
                                        'member',
@@ -667,11 +668,7 @@ export class Contract {
     return [];
   }
   _persistentHash_0(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_7, value_0);
-    return result_0;
-  }
-  _persistentHash_1(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_5, value_0);
+    const result_0 = __compactRuntime.persistentHash(_descriptor_6, value_0);
     return result_0;
   }
   _ownerSecret_0(context, partialProofData) {
@@ -691,6 +688,23 @@ export class Contract {
     });
     return result_0;
   }
+  _ownerSalt_0(context, partialProofData) {
+    const witnessContext_0 = __compactRuntime.createWitnessContext(ledger(context.callContext.currentQueryContext.state), context.callContext.currentPrivateState, context.callContext.currentQueryContext.address);
+    const [nextPrivateState_0, result_0] = this.witnesses.ownerSalt(witnessContext_0);
+    context.callContext.currentPrivateState = nextPrivateState_0;
+    if (!(result_0.buffer instanceof ArrayBuffer && result_0.BYTES_PER_ELEMENT === 1 && result_0.length === 32)) {
+      __compactRuntime.typeError('ownerSalt',
+                                 'return value',
+                                 'trustvault.compact line 21 char 1',
+                                 'Bytes<32>',
+                                 result_0)
+    }
+    partialProofData.privateTranscriptOutputs.push({
+      value: _descriptor_3.toValue(result_0),
+      alignment: _descriptor_3.alignment()
+    });
+    return result_0;
+  }
   _beneficiaryAddress_0(context, partialProofData) {
     const witnessContext_0 = __compactRuntime.createWitnessContext(ledger(context.callContext.currentQueryContext.state), context.callContext.currentPrivateState, context.callContext.currentQueryContext.address);
     const [nextPrivateState_0, result_0] = this.witnesses.beneficiaryAddress(witnessContext_0);
@@ -698,7 +712,7 @@ export class Contract {
     if (!(result_0.buffer instanceof ArrayBuffer && result_0.BYTES_PER_ELEMENT === 1 && result_0.length === 32)) {
       __compactRuntime.typeError('beneficiaryAddress',
                                  'return value',
-                                 'trustvault.compact line 21 char 1',
+                                 'trustvault.compact line 22 char 1',
                                  'Bytes<32>',
                                  result_0)
     }
@@ -715,7 +729,7 @@ export class Contract {
     if (!(result_0.buffer instanceof ArrayBuffer && result_0.BYTES_PER_ELEMENT === 1 && result_0.length === 32)) {
       __compactRuntime.typeError('beneficiarySalt',
                                  'return value',
-                                 'trustvault.compact line 22 char 1',
+                                 'trustvault.compact line 23 char 1',
                                  'Bytes<32>',
                                  result_0)
     }
@@ -732,7 +746,7 @@ export class Contract {
     if (!(typeof(result_0) === 'bigint' && result_0 >= 0n && result_0 <= 18446744073709551615n)) {
       __compactRuntime.typeError('lockSeconds',
                                  'return value',
-                                 'trustvault.compact line 23 char 1',
+                                 'trustvault.compact line 24 char 1',
                                  'Uint<0..18446744073709551616>',
                                  result_0)
     }
@@ -742,18 +756,21 @@ export class Contract {
     });
     return result_0;
   }
-  _ownerHash_0(sk_0) {
+  _ownerHash_0(sk_0, salt_0) {
     return this._persistentHash_0([new Uint8Array([116, 114, 117, 115, 116, 118, 97, 117, 108, 116, 58, 111, 119, 110, 101, 114, 58, 118, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                   sk_0]);
+                                   sk_0,
+                                   salt_0]);
   }
   _beneficiaryHash_0(addr_0, salt_0) {
-    return this._persistentHash_1([new Uint8Array([116, 114, 117, 115, 116, 118, 97, 117, 108, 116, 58, 98, 101, 110, 101, 102, 105, 99, 105, 97, 114, 121, 58, 118, 49, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_0([new Uint8Array([116, 114, 117, 115, 116, 118, 97, 117, 108, 116, 58, 98, 101, 110, 101, 102, 105, 99, 105, 97, 114, 121, 58, 118, 49, 0, 0, 0, 0, 0, 0, 0]),
                                    addr_0,
                                    salt_0]);
   }
   async _assertOwner_0(context, partialProofData) {
     __compactRuntime.assert(this._equal_1(this._ownerHash_0(this._ownerSecret_0(context,
-                                                                                partialProofData)),
+                                                                                partialProofData),
+                                                            this._ownerSalt_0(context,
+                                                                              partialProofData)),
                                           _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                                     partialProofData,
                                                                                                     [
@@ -762,8 +779,8 @@ export class Contract {
                                                                                                               pushPath: false,
                                                                                                               path: [
                                                                                                                      { tag: 'value',
-                                                                                                                       value: { value: _descriptor_11.toValue(0n),
-                                                                                                                                alignment: _descriptor_11.alignment() } }] } },
+                                                                                                                       value: { value: _descriptor_10.toValue(0n),
+                                                                                                                                alignment: _descriptor_10.alignment() } }] } },
                                                                                                      { popeq: { cached: false,
                                                                                                                 result: undefined } }]).value)),
                             'Caller is not the vault owner');
@@ -779,11 +796,26 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(3n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(3n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                             'Vault already released');
+    __compactRuntime.assert(await this._blockTimeLt_0(context,
+                                                      partialProofData,
+                                                      _descriptor_0.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                                                partialProofData,
+                                                                                                                [
+                                                                                                                 { dup: { n: 0 } },
+                                                                                                                 { idx: { cached: false,
+                                                                                                                          pushPath: false,
+                                                                                                                          path: [
+                                                                                                                                 { tag: 'value',
+                                                                                                                                   value: { value: _descriptor_10.toValue(2n),
+                                                                                                                                            alignment: _descriptor_10.alignment() } }] } },
+                                                                                                                 { popeq: { cached: false,
+                                                                                                                            result: undefined } }]).value)),
+                            'Vault has expired');
     const t_0 = now_0;
     __compactRuntime.assert(await this._blockTimeGte_0(context,
                                                        partialProofData,
@@ -793,14 +825,14 @@ export class Contract {
                                                       partialProofData,
                                                       ((t1) => {
                                                         if (t1 > 18446744073709551615n) {
-                                                          throw new __compactRuntime.CompactError('trustvault.compact line 53 char 22: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
+                                                          throw new __compactRuntime.CompactError('trustvault.compact line 55 char 22: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
                                                         }
                                                         return t1;
                                                       })(t_0 + 600n)),
                             'Heartbeat time is stale');
     const tmp_0 = ((t1) => {
                     if (t1 > 18446744073709551615n) {
-                      throw new __compactRuntime.CompactError('trustvault.compact line 54 char 23: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
+                      throw new __compactRuntime.CompactError('trustvault.compact line 56 char 23: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 18446744073709551615');
                     }
                     return t1;
                   })(t_0 + this._lockSeconds_0(context, partialProofData));
@@ -808,8 +840,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(2n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(2n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
@@ -825,8 +857,8 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(3n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(3n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                             'Vault already released');
@@ -837,7 +869,7 @@ export class Contract {
                                     a_0);
     const tmp_0 = ((t1) => {
                     if (t1 > 340282366920938463463374607431768211455n) {
-                      throw new __compactRuntime.CompactError('trustvault.compact line 62 char 20: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 340282366920938463463374607431768211455');
+                      throw new __compactRuntime.CompactError('trustvault.compact line 64 char 20: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 340282366920938463463374607431768211455');
                     }
                     return t1;
                   })(_descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
@@ -848,8 +880,8 @@ export class Contract {
                                                                                          pushPath: false,
                                                                                          path: [
                                                                                                 { tag: 'value',
-                                                                                                  value: { value: _descriptor_11.toValue(4n),
-                                                                                                           alignment: _descriptor_11.alignment() } }] } },
+                                                                                                  value: { value: _descriptor_10.toValue(4n),
+                                                                                                           alignment: _descriptor_10.alignment() } }] } },
                                                                                 { popeq: { cached: false,
                                                                                            result: undefined } }]).value)
                      +
@@ -858,8 +890,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(4n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(4n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(tmp_0),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -876,8 +908,8 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(3n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(3n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                             'Vault already released');
@@ -891,8 +923,8 @@ export class Contract {
                                                                                                                           pushPath: false,
                                                                                                                           path: [
                                                                                                                                  { tag: 'value',
-                                                                                                                                   value: { value: _descriptor_11.toValue(2n),
-                                                                                                                                            alignment: _descriptor_11.alignment() } }] } },
+                                                                                                                                   value: { value: _descriptor_10.toValue(2n),
+                                                                                                                                            alignment: _descriptor_10.alignment() } }] } },
                                                                                                                  { popeq: { cached: false,
                                                                                                                             result: undefined } }]).value)),
                             'Vault has expired');
@@ -906,8 +938,8 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(4n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(4n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                        (t_1 = _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
@@ -918,8 +950,8 @@ export class Contract {
                                                                                                   pushPath: false,
                                                                                                   path: [
                                                                                                          { tag: 'value',
-                                                                                                           value: { value: _descriptor_11.toValue(5n),
-                                                                                                                    alignment: _descriptor_11.alignment() } }] } },
+                                                                                                           value: { value: _descriptor_10.toValue(5n),
+                                                                                                                    alignment: _descriptor_10.alignment() } }] } },
                                                                                          { popeq: { cached: false,
                                                                                                     result: undefined } }]).value),
                         (__compactRuntime.assert(t_0 >= t_1,
@@ -933,7 +965,7 @@ export class Contract {
                                  this._right_0(to_0));
     const tmp_0 = ((t1) => {
                     if (t1 > 340282366920938463463374607431768211455n) {
-                      throw new __compactRuntime.CompactError('trustvault.compact line 74 char 20: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 340282366920938463463374607431768211455');
+                      throw new __compactRuntime.CompactError('trustvault.compact line 76 char 20: cast from Field or Uint value to smaller Uint value failed: ' + t1 + ' is greater than 340282366920938463463374607431768211455');
                     }
                     return t1;
                   })(_descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
@@ -944,8 +976,8 @@ export class Contract {
                                                                                          pushPath: false,
                                                                                          path: [
                                                                                                 { tag: 'value',
-                                                                                                  value: { value: _descriptor_11.toValue(5n),
-                                                                                                           alignment: _descriptor_11.alignment() } }] } },
+                                                                                                  value: { value: _descriptor_10.toValue(5n),
+                                                                                                           alignment: _descriptor_10.alignment() } }] } },
                                                                                 { popeq: { cached: false,
                                                                                            result: undefined } }]).value)
                      +
@@ -954,8 +986,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(5n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(5n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(tmp_0),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -971,8 +1003,8 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(3n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(3n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                             'Vault already released');
@@ -986,8 +1018,8 @@ export class Contract {
                                                                                                                            pushPath: false,
                                                                                                                            path: [
                                                                                                                                   { tag: 'value',
-                                                                                                                                    value: { value: _descriptor_11.toValue(2n),
-                                                                                                                                             alignment: _descriptor_11.alignment() } }] } },
+                                                                                                                                    value: { value: _descriptor_10.toValue(2n),
+                                                                                                                                             alignment: _descriptor_10.alignment() } }] } },
                                                                                                                   { popeq: { cached: false,
                                                                                                                              result: undefined } }]).value)),
                             'Lock period has not expired');
@@ -1003,8 +1035,8 @@ export class Contract {
                                                                                                               pushPath: false,
                                                                                                               path: [
                                                                                                                      { tag: 'value',
-                                                                                                                       value: { value: _descriptor_11.toValue(1n),
-                                                                                                                                alignment: _descriptor_11.alignment() } }] } },
+                                                                                                                       value: { value: _descriptor_10.toValue(1n),
+                                                                                                                                alignment: _descriptor_10.alignment() } }] } },
                                                                                                      { popeq: { cached: false,
                                                                                                                 result: undefined } }]).value)),
                             'Not the committed beneficiary');
@@ -1017,8 +1049,8 @@ export class Contract {
                                                                                                  pushPath: false,
                                                                                                  path: [
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_11.toValue(4n),
-                                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                                          value: { value: _descriptor_10.toValue(4n),
+                                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                                         { popeq: { cached: false,
                                                                                                    result: undefined } }]).value),
                        (t_1 = _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
@@ -1029,8 +1061,8 @@ export class Contract {
                                                                                                   pushPath: false,
                                                                                                   path: [
                                                                                                          { tag: 'value',
-                                                                                                           value: { value: _descriptor_11.toValue(5n),
-                                                                                                                    alignment: _descriptor_11.alignment() } }] } },
+                                                                                                           value: { value: _descriptor_10.toValue(5n),
+                                                                                                                    alignment: _descriptor_10.alignment() } }] } },
                                                                                          { popeq: { cached: false,
                                                                                                     result: undefined } }]).value),
                         (__compactRuntime.assert(t_0 >= t_1,
@@ -1049,16 +1081,16 @@ export class Contract {
                                                                                       pushPath: false,
                                                                                       path: [
                                                                                              { tag: 'value',
-                                                                                               value: { value: _descriptor_11.toValue(4n),
-                                                                                                        alignment: _descriptor_11.alignment() } }] } },
+                                                                                               value: { value: _descriptor_10.toValue(4n),
+                                                                                                        alignment: _descriptor_10.alignment() } }] } },
                                                                              { popeq: { cached: false,
                                                                                         result: undefined } }]).value);
     __compactRuntime.queryLedgerState(context,
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(5n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(5n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(tmp_0),
                                                                                               alignment: _descriptor_2.alignment() }).encode() } },
@@ -1067,8 +1099,8 @@ export class Contract {
                                       partialProofData,
                                       [
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(3n),
-                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_10.toValue(3n),
+                                                                                              alignment: _descriptor_10.alignment() }).encode() } },
                                        { push: { storage: true,
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(true),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
@@ -1111,8 +1143,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(0n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(0n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     },
@@ -1125,8 +1157,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(1n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(1n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     },
@@ -1139,8 +1171,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(2n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(2n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     },
@@ -1153,8 +1185,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(3n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(3n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     },
@@ -1167,8 +1199,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(4n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(4n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     },
@@ -1181,8 +1213,8 @@ export function ledger(stateOrChargedState) {
                                                                                  pushPath: false,
                                                                                  path: [
                                                                                         { tag: 'value',
-                                                                                          value: { value: _descriptor_11.toValue(5n),
-                                                                                                   alignment: _descriptor_11.alignment() } }] } },
+                                                                                          value: { value: _descriptor_10.toValue(5n),
+                                                                                                   alignment: _descriptor_10.alignment() } }] } },
                                                                         { popeq: { cached: false,
                                                                                    result: undefined } }]).value);
     }
@@ -1193,24 +1225,33 @@ const _emptyContext = {
 };
 const _dummyContract = new Contract({
   ownerSecret: (...args) => undefined,
+  ownerSalt: (...args) => undefined,
   beneficiaryAddress: (...args) => undefined,
   beneficiarySalt: (...args) => undefined,
   lockSeconds: (...args) => undefined
 });
 export const pureCircuits = {
   ownerHash: (...args_0) => {
-    if (args_0.length !== 1) {
-      throw new __compactRuntime.CompactError(`ownerHash: expected 1 argument (as invoked from Typescript), received ${args_0.length}`);
+    if (args_0.length !== 2) {
+      throw new __compactRuntime.CompactError(`ownerHash: expected 2 arguments (as invoked from Typescript), received ${args_0.length}`);
     }
     const sk_0 = args_0[0];
+    const salt_0 = args_0[1];
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('ownerHash',
                                  'argument 1',
-                                 'trustvault.compact line 26 char 1',
+                                 'trustvault.compact line 27 char 1',
                                  'Bytes<32>',
                                  sk_0)
     }
-    return _dummyContract._ownerHash_0(sk_0);
+    if (!(salt_0.buffer instanceof ArrayBuffer && salt_0.BYTES_PER_ELEMENT === 1 && salt_0.length === 32)) {
+      __compactRuntime.typeError('ownerHash',
+                                 'argument 2',
+                                 'trustvault.compact line 27 char 1',
+                                 'Bytes<32>',
+                                 salt_0)
+    }
+    return _dummyContract._ownerHash_0(sk_0, salt_0);
   },
   beneficiaryHash: (...args_0) => {
     if (args_0.length !== 2) {
@@ -1221,14 +1262,14 @@ export const pureCircuits = {
     if (!(addr_0.buffer instanceof ArrayBuffer && addr_0.BYTES_PER_ELEMENT === 1 && addr_0.length === 32)) {
       __compactRuntime.typeError('beneficiaryHash',
                                  'argument 1',
-                                 'trustvault.compact line 30 char 1',
+                                 'trustvault.compact line 31 char 1',
                                  'Bytes<32>',
                                  addr_0)
     }
     if (!(salt_0.buffer instanceof ArrayBuffer && salt_0.BYTES_PER_ELEMENT === 1 && salt_0.length === 32)) {
       __compactRuntime.typeError('beneficiaryHash',
                                  'argument 2',
-                                 'trustvault.compact line 30 char 1',
+                                 'trustvault.compact line 31 char 1',
                                  'Bytes<32>',
                                  salt_0)
     }
@@ -1238,12 +1279,12 @@ export const pureCircuits = {
 export const expectedVk = {
   'autoRelease': 'cc7cad3663df6bd28354b164135102c68ed73f987eac52a3fda21dd13d1b3639',
   'deposit': '2fd814c5c7b956c0948f5c88ce3458225af598845b8b22bb4bd772f3b6ac7be1',
-  'heartbeat': 'fdf1694c4c9b2a58f1740855e86b450409c12a2e179e67e11e225fc001ed474d',
-  'withdraw': '0bb71a9a430ffc9ff6303424927c809f34f232d2016119cc238e06bbefc6318f',
+  'heartbeat': '9d21937e129edb170bf519bc7dadc4232fe3285f729bba51f9f8ce9f4dcfae59',
+  'withdraw': 'ff18e40f742130deac4b481817d8d25c1657b0f054fb1d2d6c42b53df3b356e4',
 };
 
 export const circuitSignatures = {
-  'ownerHash': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}], resultType: {tag: 'Bytes', length: 32}},
+  'ownerHash': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Bytes', length: 32}},
   'beneficiaryHash': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Bytes', length: 32}},
   'heartbeat': {pure: false, provable: true, argumentTypes: [{tag: 'Uint', maxval: '18446744073709551615'}], resultType: {tag: 'Tuple', types: []}},
   'deposit': {pure: false, provable: true, argumentTypes: [{tag: 'Uint', maxval: '340282366920938463463374607431768211455'}], resultType: {tag: 'Tuple', types: []}},

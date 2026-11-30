@@ -2,6 +2,7 @@ import type * as __compactRuntime from '@midnight-ntwrk/compact-runtime';
 
 export type Witnesses<PS> = {
   ownerSecret(context: __compactRuntime.WitnessContext<Ledger, PS>): [PS, Uint8Array];
+  ownerSalt(context: __compactRuntime.WitnessContext<Ledger, PS>): [PS, Uint8Array];
   beneficiaryAddress(context: __compactRuntime.WitnessContext<Ledger, PS>): [PS, Uint8Array];
   beneficiarySalt(context: __compactRuntime.WitnessContext<Ledger, PS>): [PS, Uint8Array];
   lockSeconds(context: __compactRuntime.WitnessContext<Ledger, PS>): [PS, bigint];
@@ -26,12 +27,14 @@ export type ProvableCircuits<PS> = {
 }
 
 export type PureCircuits = {
-  ownerHash(sk_0: Uint8Array): Uint8Array;
+  ownerHash(sk_0: Uint8Array, salt_0: Uint8Array): Uint8Array;
   beneficiaryHash(addr_0: Uint8Array, salt_0: Uint8Array): Uint8Array;
 }
 
 export type Circuits<PS> = {
-  ownerHash(context: __compactRuntime.CircuitContext<PS>, sk_0: Uint8Array): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
+  ownerHash(context: __compactRuntime.CircuitContext<PS>,
+            sk_0: Uint8Array,
+            salt_0: Uint8Array): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   beneficiaryHash(context: __compactRuntime.CircuitContext<PS>,
                   addr_0: Uint8Array,
                   salt_0: Uint8Array): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;

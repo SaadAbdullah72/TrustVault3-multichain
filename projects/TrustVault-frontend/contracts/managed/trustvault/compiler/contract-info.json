@@ -15,6 +15,13 @@
             "type-name": "Bytes",
             "length": 32
           }
+        },
+        {
+          "name": "salt",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
         }
       ],
       "result-type": {
@@ -136,6 +143,15 @@
   "witnesses": [
     {
       "name": "ownerSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "ownerSalt",
       "arguments": [
       ],
       "result type": {
